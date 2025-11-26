@@ -37,10 +37,9 @@ from dotenv import load_dotenv
 from groq import Client
 
 
-# Load data
+# Paths / defaults (optional, used only in local __main__ demo)
 script_dir = os.path.dirname(os.path.abspath(__file__))
-csv_path = os.path.join(script_dir, "..", "1", "Sample sensor data.csv")
-data = pd.read_csv(csv_path)
+DEFAULT_CSV = os.path.join(script_dir, "Sample sensor data.csv")
 sensor_cols = ["Axis1 velocity", "Axis2 velocity", "Axis3 velocity"]
 
 
@@ -168,9 +167,15 @@ def main():
     print("=" * 70)
     print()
     
+    if not os.path.exists(DEFAULT_CSV):
+        print("No default 'Sample sensor data.csv' found; main() demo skipped.")
+        return
+
+    df = pd.read_csv(DEFAULT_CSV)
+
     # Convert time series to text sequence
     print("Converting time series to text sequence format...")
-    timeseries_text = convert_timeseries_to_text(data, sensor_cols, max_rows=50)
+    timeseries_text = convert_timeseries_to_text(df, sensor_cols, max_rows=50)
     print(f"Generated {len(timeseries_text)} characters of time series text")
     print()
     

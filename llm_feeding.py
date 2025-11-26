@@ -4,7 +4,6 @@ from dotenv import load_dotenv
 from groq import Client
 
 from ways import (
-    data,
     chunk_dataframe,
     build_statistical_prompt,
     summarize_fault_candidates,
@@ -138,17 +137,11 @@ def call_llm_for_prediction(
 
 
 if __name__ == "__main__":
-    # 1) Configure Groq from environment
-    init_groq_from_env()
-
-    # 2) Prepare inputs for the LLM
-    stat_prompt, fault_summary = prepare_llm_inputs(data)
-
-    # 3) Call the LLM and print its prediction / analysis
-    print("Calling LLM for prediction / analysis...")
-    answer = call_llm_for_prediction(stat_prompt, fault_summary)
-
-    print("\n=== LLM RESPONSE ===\n")
-    print(answer)
+    # This module is meant to be used via the Gradio app (app.py),
+    # not as a standalone script inside the Hugging Face Space.
+    print(
+        "llm_feeding.py is intended to be used via the Gradio app, "
+        "not run directly."
+    )
 
 
